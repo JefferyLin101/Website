@@ -13,14 +13,32 @@ const projects = [
 	
 		],
 		link: "https://docs.google.com/document/d/10sPgINED1G_bFRxvk1scxBwr3P46bD6zrQc0xYm4BmM/edit?usp=sharing",
-		previewUrl: "https://docs.google.com/document/d/10sPgINED1G_bFRxvk1scxBwr3P46bD6zrQc0xYm4BmM/preview"
+		previewUrl: "https://docs.google.com/document/d/10sPgINED1G_bFRxvk1scxBwr3P46bD6zrQc0xYm4BmM/preview",
+		linkText: "Access the full document here."
 	},
 	{
-		title: "Project in Progress",
-		preview: "Project Preview",
-		descriptionBeforeLink: "This project is currently being worked on. Come back later to see the final result!",
-		link: null,
-		previewUrl: null
+		title: "Intel Sustainability Timeline",
+		preview: "Website preview",
+		descriptionBeforeLink: "An interactive timeline exploring Intel's sustainability initiatives.",
+		link: "https://jefferylin101.github.io/Intel-Sustainability-Timeline-Localization/",
+		previewUrl: "https://jefferylin101.github.io/Intel-Sustainability-Timeline-Localization/",
+		linkText: "View the live website here."
+	},
+	{
+		title: "NASA Space Image Explorer",
+		preview: "Website preview",
+		descriptionBeforeLink: "A space image explorer featuring imagery from NASA.",
+		link: "https://jefferylin101.github.io/07-nasa-space-explorer/",
+		previewUrl: "https://jefferylin101.github.io/07-nasa-space-explorer/",
+		linkText: "View the live website here."
+	},
+	{
+		title: "L'Oréal Chatbot",
+		preview: "Website preview",
+		descriptionBeforeLink: "A chatbot project created for L'Oréal.",
+		link: "https://jefferylin101.github.io/08-prj-loreal-chatbot/",
+		previewUrl: "https://jefferylin101.github.io/08-prj-loreal-chatbot/",
+		linkText: "View the live website here."
 	}
 ];
 
@@ -44,7 +62,7 @@ function showProject(projectIndex, direction) {
 	count.textContent = `Project ${currentProject + 1} of ${projects.length}`;
 	title.textContent = project.title;
 	if (project.previewUrl) {
-		preview.innerHTML = `<iframe src="${project.previewUrl}" title="${project.title} document preview" loading="lazy"></iframe>`;
+		preview.innerHTML = `<iframe src="${project.previewUrl}" title="${project.title} preview" loading="lazy"></iframe>`;
 	} else {
 		preview.textContent = project.preview;
 	}
@@ -52,7 +70,7 @@ function showProject(projectIndex, direction) {
 	let descriptionMarkup = `<p>${project.descriptionBeforeLink}</p>`;
 
 	if (project.link) {
-		descriptionMarkup += `<a href="${project.link}" target="_blank" rel="noopener">Access the full document here.</a>`;
+		descriptionMarkup += `<a href="${project.link}" target="_blank" rel="noopener">${project.linkText}</a>`;
 	}
 
 	if (project.descriptionAfterLink) {
